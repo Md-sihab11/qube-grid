@@ -3,6 +3,10 @@
 import { useTheme } from "../../../hooks/useTheme";
 import Image from "next/image";
 import { products } from "../../../data/products";
+import { useState } from "react";
+import { Heart, ShoppingBag, Eye } from "lucide-react";
+import { toast } from "sonner";
+import { Product } from "../../../types/product";
 
 interface FeaturedProductsProps {
   className?: string;
@@ -12,72 +16,84 @@ export const FeaturedProducts = ({ className = "" }: FeaturedProductsProps) => {
   const { theme } = useTheme();
   const { featuredProducts } = theme;
 
-  if (!featuredProducts.enabled) {
-    return null;
-  }
+  if (!featuredProducts.enabled) return null;
 
-  const selectedProducts = products.filter((product) =>
-    featuredProducts.selectedProductIds.includes(product.id)
+  const selectedProducts = products.filter((p) =>
+    featuredProducts.selectedProductIds.includes(p.id)
   );
-
-  const displayCount = Math.min(
-    featuredProducts.productsToDisplay || 4,
-    selectedProducts.length
-  );
-
+  
+  const displayCount = Math.min(featuredProducts.productsToDisplay, selectedProducts.length);
   const displayedList = selectedProducts.slice(0, displayCount);
 
   return (
     <section className={`py-20 px-6 max-w-7xl mx-auto ${className}`}>
-      {/* Heading */}
       {featuredProducts.heading && (
-        <div className="text-center mb-16 space-y-2">
-          <h2
-            className="text-2xl md:text-3xl font-serif tracking-tight"
-            style={{ color: "var(--theme-primary, #000000)" }}
-          >
-            {featuredProducts.heading}
-          </h2>
-          <div className="w-12 h-0.5 bg-black/20 mx-auto" />
+        <div className="text-center mb-16">
+          <h2 className="text-3xl font-serif tracking-tight text-forest">{featuredProducts.heading}</h2>
+          <div className="w-16 h-px bg-gold mt-4 mx-auto" />
         </div>
       )}
 
-      {/* Grid */}
       {displayedList.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
           {displayedList.map((product) => (
-            <div
-              key={product.id}
-              className="group flex flex-col items-start cursor-pointer"
-            >
-              <div className="relative w-full aspect-4/5 overflow-hidden bg-zinc-100 mb-4 rounded-xs">
-                <Image
-                  src={product.imageUrl}
-                  alt={product.name}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  className="object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-                />
-              </div>
-
-              <div className="w-full space-y-1">
-                <span className="text-[10px] font-semibold tracking-widest uppercase text-zinc-400">
-                  {product.category}
-                </span>
-                <h3 className="text-sm font-medium text-zinc-900 group-hover:underline line-clamp-1">
-                  {product.name}
-                </h3>
-                <p className="text-sm font-serif text-zinc-600">${product.price}</p>
-              </div>
-            </div>
+            <ProductCard key={product.id} product={product} />
           ))}
         </div>
       ) : (
-        <div className="text-center py-16 bg-zinc-50 border border-dashed border-zinc-200 rounded-md">
-          <p className="text-sm text-zinc-500 font-medium">No products selected to display</p>
-          <p className="text-xs text-zinc-400 mt-1">Select items in the Featured Products tab</p>
-        </div>
+        <div className="text-center py-20 text-stone-400 italic">No products selected</div>
       )}
     </section>
+  );
+};
+
+const ProductCard = ({ product }: { product: Product }) => {
+  const [isWishlisted, setIsWishlisted] = useState(false);
+
+  return (
+    <div className="group flex flex-col space-y-3">
+      <div className="relative aspect-4/5 overflow-hidden rounded bg-stone-100">
+        <Image
+          src={product.imageUrl}
+          alt={product.name}
+          fill
+          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+          className="object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+        
+        {/* Quick Actions Overlay */}
+        <div className="absolute inset-x-0 bottom-0 p-3 opacity-0 group-hover:opacity-100 transition-opacity bg-gradient-to-t from-black/20 to-transparent">
+          <div className="flex gap-2">
+            <button 
+              onClick={() => toast.info("Added to Cart")}
+              className="flex-1 bg-white text-forest py-2 text-[10px] font-bold uppercase tracking-widest hover:bg-gold hover:text-white transition-colors rounded-sm shadow-sm flex items-center justify-center gap-1.5"
+            >
+              <ShoppingBag className="w-3 h-3" /> Add
+            </button>
+            <button 
+              onClick={() => toast.info("Quick View opened")}
+              className="bg-white p-2 text-forest hover:bg-gold hover:text-white transition-colors rounded-sm shadow-sm"
+            >
+              <Eye className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* Wishlist */}
+        <button 
+          onClick={() => { setIsWishlisted(!isWishlisted); toast.success(isWishlisted ? "Removed from wishlist" : "Added to wishlist"); }}
+          className="absolute top-3 right-3 p-2 bg-white/80 backdrop-blur-sm rounded-full text-stone-600 hover:text-red-500 transition-colors"
+          aria-label="Wishlist toggle"
+        >
+          <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-red-500 text-red-500' : ''}`} />
+        </button>
+      </div>
+
+      <div className="space-y-0.5">
+        <p className="text-[10px] font-bold tracking-widest uppercase text-stone-400">{product.category}</p>
+        <h3 className="text-sm text-forest font-medium">{product.name}</h3>
+        <p className="text-xs text-stone-600 font-serif">${product.price.toFixed(2)}</p>
+      </div>
+    </div>
   );
 };
