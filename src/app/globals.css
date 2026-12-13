@@ -1,34 +1,50 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-  --ivory: #F7F5F0;
-  --charcoal: #252821;
-  --sage: #84917A;
-  --gold: #C5A878;
+  --background: #F4F1EA;
+  --foreground: #202820;
+  --forest-ink: #202820;
+  --warm-ivory: #F4F1EA;
+  --pure-white: #FFFFFF;
+  --muted-sage: #879582;
+  --antique-gold: #B59A70;
+  --stone-gray: #77796F;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-ivory: var(--ivory);
-  --color-charcoal: var(--charcoal);
-  --color-sage: var(--sage);
-  --color-gold: var(--gold);
+  --color-forest: var(--forest-ink);
+  --color-ivory: var(--warm-ivory);
+  --color-sage: var(--muted-sage);
+  --color-gold: var(--antique-gold);
+  --color-stone: var(--stone-gray);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body {
+  background: var(--warm-ivory);
+  color: var(--forest-ink);
+  font-family: var(--font-sans), sans-serif;
+  overflow: hidden;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Custom subtle scrollbar for editor */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(135, 149, 130, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(135, 149, 130, 0.5);
 }

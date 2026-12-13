@@ -16,15 +16,16 @@ export const FooterSettings = () => {
   const handleAddSocial = () => {
     const newSocial: SocialLink = {
       id: Date.now().toString(),
-      platform: "Social Media",
-      url: "https://your-social.com",
+      platform: "Instagram",
+      url: "https://instagram.com",
     };
     updateFooter({ socialLinks: [...footer.socialLinks, newSocial] });
   };
 
   const handleRemoveSocial = (id: string) => {
-    const links = footer.socialLinks.filter((s) => s.id !== id);
-    updateFooter({ socialLinks: links });
+    updateFooter({
+      socialLinks: footer.socialLinks.filter((s) => s.id !== id),
+    });
   };
 
   const handleUpdateSocial = (id: string, key: keyof SocialLink, value: string) => {
@@ -35,71 +36,75 @@ export const FooterSettings = () => {
   };
 
   return (
-    <div className="flex flex-col gap-6 p-4">
-      <FormField label="Footer Description">
-        <Textarea
-          value={footer.description}
-          onChange={(e) => updateFooter({ description: e.target.value })}
-          placeholder="Tell visitors about your brand, mission, or policies"
-          rows={2}
-          className="min-h-[80px]"
-        />
-      </FormField>
+    <div className="flex flex-col gap-6">
+      <div className="bg-white p-4 rounded border border-stone-200 shadow-2xs space-y-4">
+        <h3 className="text-xs font-bold uppercase tracking-widest text-forest border-b border-stone-100 pb-2">Footer Info</h3>
+        <FormField label="Description">
+          <Textarea
+            value={footer.description}
+            onChange={(e) => updateFooter({ description: e.target.value })}
+            placeholder="Store description or bio..."
+          />
+        </FormField>
 
-      <FormField label="Copyright Text">
-        <Input
-          value={footer.copyright}
-          onChange={(e) => updateFooter({ copyright: e.target.value })}
-          placeholder="© 2026 Your Company Name"
-        />
-      </FormField>
+        <FormField label="Copyright Notice">
+          <Input
+            value={footer.copyright}
+            onChange={(e) => updateFooter({ copyright: e.target.value })}
+            placeholder="© 2026 Your Name"
+          />
+        </FormField>
+      </div>
 
-      <FormField label="Social Links">
-        <div className="flex items-center justify-between mb-3">
-          <label className="text-sm font-semibold text-zinc-600">Connect with us</label>
-          <button
-            onClick={handleAddSocial}
-            className="flex items-center gap-2 text-xs font-medium text-charcoal hover:text-gold px-3 py-1.5 rounded-md hover:bg-zinc-100 transition-all"
-          >
-            <Plus className="w-3.5 h-3.5" />
-            Add Link
-          </button>
-        </div>
+      <div className="bg-white p-4 rounded border border-stone-200 shadow-2xs space-y-4">
+        <h3 className="text-xs font-bold uppercase tracking-widest text-forest border-b border-stone-100 pb-2">Connect</h3>
+        <div className="space-y-4">
+          <div className="flex items-center justify-between">
+            <span className="text-xs text-stone-500 font-medium">Social Links</span>
+            <button
+              onClick={handleAddSocial}
+              className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-forest hover:text-gold transition-colors"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              Add
+            </button>
+          </div>
 
-        <div className="space-y-3">
-          {footer.socialLinks.length === 0 ? (
-            <p className="text-sm text-zinc-400 italic text-center py-4 border border-dashed border-zinc-200 rounded-md">
-              No social links yet
-            </p>
-          ) : (
-            footer.socialLinks.map((social) => (
-              <div
-                key={social.id}
-                className="flex gap-3 p-3 border border-zinc-200 rounded-md bg-zinc-50 hover:border-charcoal transition-colors"
-              >
-                <div className="flex-1 flex flex-col gap-2">
+          <div className="space-y-3">
+            {footer.socialLinks.length === 0 ? (
+              <p className="text-xs text-stone-400 italic text-center py-4 border border-dashed border-stone-200 rounded">
+                No links added
+              </p>
+            ) : (
+              footer.socialLinks.map((social) => (
+                <div key={social.id} className="flex flex-col gap-2 p-3 border border-stone-100 rounded-sm bg-stone-50">
+                  <div className="flex justify-between items-center">
+                    <span className="text-[10px] font-bold uppercase text-stone-400 tracking-tighter">{social.platform || 'Link'}</span>
+                    <button
+                      onClick={() => handleRemoveSocial(social.id)}
+                      className="text-stone-400 hover:text-red-600 transition-colors"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
                   <Input
                     value={social.platform}
                     onChange={(e) => handleUpdateSocial(social.id, "platform", e.target.value)}
-                    placeholder="Platform name (e.g., Instagram)"
+                    placeholder="Platform"
+                    className="h-8 text-xs"
                   />
                   <Input
                     value={social.url}
                     onChange={(e) => handleUpdateSocial(social.id, "url", e.target.value)}
-                    placeholder="https://social-platform.com/your-profile"
+                    placeholder="URL"
+                    className="h-8 text-xs"
                   />
                 </div>
-                <button
-                  onClick={() => handleRemoveSocial(social.id)}
-                  className="self-start p-2 text-zinc-400 hover:text-charcoal hover:bg-red-50 transition-all rounded-md"
-                >
-                  <Trash2 className="w-4 h-4" />
-                </button>
-              </div>
-            ))
-          )}
+              ))
+            )}
+          </div>
         </div>
-      </FormField>
+      </div>
     </div>
   );
 };

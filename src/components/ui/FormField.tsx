@@ -9,16 +9,16 @@ interface FormFieldProps {
 
 export const FormField = ({ label, children, id, description }: FormFieldProps) => {
   return (
-    <div className="flex flex-col gap-1.5 py-2">
+    <div className="flex flex-col gap-2 py-3">
       <label
         htmlFor={id}
-        className="text-xs font-semibold uppercase tracking-wider text-zinc-600"
+        className="text-[11px] font-bold uppercase tracking-widest text-stone"
       >
         {label}
       </label>
       {children}
       {description && (
-        <p className="text-xs text-zinc-400">{description}</p>
+        <p className="text-xs text-stone-400">{description}</p>
       )}
     </div>
   );
@@ -27,21 +27,21 @@ export const FormField = ({ label, children, id, description }: FormFieldProps) 
 export const Input = (props: React.InputHTMLAttributes<HTMLInputElement>) => (
   <input
     {...props}
-    className="flex h-10 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-charcoal transition-all duration-200 placeholder:text-zinc-400 focus:border-charcoal focus:outline-none focus:ring-1 focus:ring-charcoal disabled:cursor-not-allowed disabled:opacity-50"
+    className="flex h-10 w-full rounded border border-stone-200 bg-white px-3 py-2 text-sm text-forest transition-all placeholder:text-stone-300 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold disabled:opacity-50"
   />
 );
 
 export const Textarea = (props: React.TextareaHTMLAttributes<HTMLTextAreaElement>) => (
   <textarea
     {...props}
-    className="flex min-h-[80px] w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-charcoal transition-all duration-200 placeholder:text-zinc-400 focus:border-charcoal focus:outline-none focus:ring-1 focus:ring-charcoal disabled:cursor-not-allowed disabled:opacity-50 resize-y"
+    className="flex min-h-[80px] w-full rounded border border-stone-200 bg-white px-3 py-2 text-sm text-forest transition-all placeholder:text-stone-300 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold disabled:opacity-50 resize-y"
   />
 );
 
 export const Select = ({ children, ...props }: React.SelectHTMLAttributes<HTMLSelectElement>) => (
   <select
     {...props}
-    className="flex h-10 w-full rounded border border-zinc-200 bg-white px-3 py-2 text-sm text-charcoal transition-all duration-200 focus:border-charcoal focus:outline-none focus:ring-1 focus:ring-charcoal disabled:cursor-not-allowed disabled:opacity-50"
+    className="flex h-10 w-full rounded border border-stone-200 bg-white px-3 py-2 text-sm text-forest transition-all focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold disabled:opacity-50"
   >
     {children}
   </select>

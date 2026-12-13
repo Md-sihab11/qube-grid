@@ -37,22 +37,24 @@ export const FeaturedProductsSettings = () => {
   );
 
   return (
-    <div className="flex flex-col gap-6 p-4">
-      <FormField label="Page Visibility">
+    <div className="flex flex-col gap-6">
+      <div className="bg-white p-4 rounded border border-stone-200 shadow-2xs space-y-4">
+        <h3 className="text-xs font-bold uppercase tracking-widest text-forest border-b border-stone-100 pb-2">Visibility</h3>
         <Toggle
-          label="Enable Featured Products Section"
+          label="Enable Section"
           checked={featuredProducts.enabled}
           onChange={(checked) => updateFeatured({ enabled: checked })}
         />
-      </FormField>
+      </div>
 
       {featuredProducts.enabled && (
-        <>
-          <FormField label="Section Heading">
+        <div className="bg-white p-4 rounded border border-stone-200 shadow-2xs space-y-4">
+          <h3 className="text-xs font-bold uppercase tracking-widest text-forest border-b border-stone-100 pb-2">Configuration</h3>
+          <FormField label="Heading">
             <Input
               value={featuredProducts.heading}
               onChange={(e) => updateFeatured({ heading: e.target.value })}
-              placeholder="Trending Now"
+              placeholder="Featured Items"
             />
           </FormField>
 
@@ -65,70 +67,29 @@ export const FeaturedProductsSettings = () => {
               onChange={(e) =>
                 updateFeatured({ productsToDisplay: parseInt(e.target.value) || 1 })
               }
-              placeholder="Number of products"
             />
           </FormField>
 
-          <FormField label="Product Selection">
-            <div className="flex items-center justify-between mb-3">
-              <label className="text-sm font-semibold text-zinc-600">Selected Products</label>
-              <Select
-                onChange={(e) => {
-                  if (e.target.value) {
-                    handleAddProduct(e.target.value);
-                    e.target.value = "";
-                  }
-                }}
-                defaultValue=""
-              >
-                <option value="" disabled>
-                  Select product to add...
-                </option>
-                {unselectedProducts.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.name} (${p.price})
-                  </option>
-                ))}
-              </Select>
-            </div>
-
-            <div className="space-y-2">
+          <FormField label="Selected Products">
+            <div className="flex flex-col gap-3">
               {featuredProducts.selectedProductIds.length === 0 ? (
-                <p className="text-sm text-zinc-400 italic text-center py-4 border border-dashed border-zinc-200 rounded-md">
-                  No products selected yet
+                <p className="text-xs text-stone-400 italic text-center py-4 border border-dashed border-stone-200 rounded">
+                  No products selected
                 </p>
               ) : (
                 featuredProducts.selectedProductIds.map((id) => {
                   const product = products.find((p) => p.id === id);
                   if (!product) return null;
-
                   return (
-                    <div
-                      key={id}
-                      className="flex items-center justify-between p-3 border border-zinc-200 rounded-md bg-zinc-50 hover:border-charcoal transition-colors"
-                    >
-                      <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded overflow-hidden bg-white border border-zinc-200 flex-shrink-0">
-                          <Image
-                            src={product.imageUrl}
-                            alt={product.name}
-                            width={32}
-                            height={32}
-                            className="object-cover w-full h-full"
-                          />
-                        </div>
-                        <div className="flex flex-col">
-                          <span className="text-sm font-medium text-zinc-900">
-                            {product.name}
-                          </span>
-                          <span className="text-xs text-zinc-500">
-                            {product.category} · ${product.price}
-                          </span>
-                        </div>
+                    <div key={id} className="flex items-center gap-3 p-2 border border-stone-100 rounded-sm bg-stone-50">
+                      <Image src={product.imageUrl} alt={product.name} width={40} height={40} className="w-10 h-10 object-cover rounded-xs" />
+                      <div className="flex-1 text-xs">
+                        <p className="font-bold text-forest">{product.name}</p>
+                        <p className="text-stone-500">${product.price}</p>
                       </div>
                       <button
                         onClick={() => handleRemoveProduct(id)}
-                        className="p-2 text-zinc-400 hover:text-charcoal hover:bg-red-50 transition-all rounded-md"
+                        className="p-1 text-stone-400 hover:text-red-600 transition-colors"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -137,8 +98,22 @@ export const FeaturedProductsSettings = () => {
                 })
               )}
             </div>
+            
+            {unselectedProducts.length > 0 && (
+              <div className="mt-3">
+                <Select
+                  onChange={(e) => e.target.value && handleAddProduct(e.target.value)}
+                  defaultValue=""
+                >
+                  <option value="" disabled>Add a product to showcase...</option>
+                  {unselectedProducts.map((p) => (
+                    <option key={p.id} value={p.id}>{p.name}</option>
+                  ))}
+                </Select>
+              </div>
+            )}
           </FormField>
-        </>
+        </div>
       )}
     </div>
   );

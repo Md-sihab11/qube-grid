@@ -15,68 +15,68 @@ export const GeneralSettings = () => {
   };
 
   return (
-    <div className="flex flex-col gap-6 p-4">
-      <FormField label="Store Name">
-        <Input
-          value={general.storeName}
-          onChange={(e) => handleChange("storeName", e.target.value)}
-          placeholder="Your Brand Name"
-          className="text-base"
-        />
-      </FormField>
-
-      <div className="grid sm:grid-cols-2 gap-x-6 gap-y-6">
-        <FormField label="Primary Color">
-          <div className="flex gap-3 items-center">
-            <input
-              type="color"
-              value={general.primaryColor}
-              onChange={(e) => handleChange("primaryColor", e.target.value)}
-              className="h-11 w-11 rounded border border-zinc-200 cursor-pointer cursor-grab hover:cursor-grabbing transition-transform hover:scale-105"
-              aria-label="Select primary color"
-            />
-            <div className="flex-1">
-              <Input
-                value={general.primaryColor}
-                onChange={(e) => handleChange("primaryColor", e.target.value)}
-                className="font-mono text-xs h-11 w-full"
-                placeholder="#000000"
-              />
-            </div>
-          </div>
-        </FormField>
-
-        <FormField label="Secondary Color">
-          <div className="flex gap-3 items-center">
-            <input
-              type="color"
-              value={general.secondaryColor}
-              onChange={(e) => handleChange("secondaryColor", e.target.value)}
-              className="h-11 w-11 rounded border border-zinc-200 cursor-pointer cursor-grab hover:cursor-grabbing transition-transform hover:scale-105"
-              aria-label="Select secondary color"
-            />
-            <div className="flex-1">
-              <Input
-                value={general.secondaryColor}
-                onChange={(e) => handleChange("secondaryColor", e.target.value)}
-                className="font-mono text-xs h-11 w-full"
-                placeholder="#FFFFFF"
-              />
-            </div>
-          </div>
+    <div className="flex flex-col gap-6">
+      <div className="bg-white p-4 rounded border border-stone-200 shadow-2xs space-y-4">
+        <h3 className="text-xs font-bold uppercase tracking-widest text-forest border-b border-stone-100 pb-2">Store Identity</h3>
+        <FormField label="Store Name">
+          <Input
+            value={general.storeName}
+            onChange={(e) => handleChange("storeName", e.target.value)}
+            placeholder="Your Brand Name"
+          />
         </FormField>
       </div>
 
-      <FormField label="Typography Style">
-        <Select
-          value={general.fontFamily}
-          onChange={(e) => handleChange("fontFamily", e.target.value)}
-        >
-          <option value="modern">Modern — Clean sans-serif for a contemporary feel</option>
-          <option value="classic">Classic — Trustworthy serif for a traditional brand</option>
-          <option value="mono">Mono — Technical and precise monospace style</option>
-        </Select>
-      </FormField>
+      <div className="bg-white p-4 rounded border border-stone-200 shadow-2xs space-y-4">
+        <h3 className="text-xs font-bold uppercase tracking-widest text-forest border-b border-stone-100 pb-2">Color Palette</h3>
+        <div className="grid grid-cols-2 gap-4">
+          <FormField label="Primary Color">
+            <div className="flex gap-2 items-center">
+              <input
+                type="color"
+                value={general.primaryColor}
+                onChange={(e) => handleChange("primaryColor", e.target.value)}
+                className="h-10 w-10 rounded border border-stone-200 cursor-pointer"
+              />
+              <Input
+                value={general.primaryColor}
+                onChange={(e) => handleChange("primaryColor", e.target.value)}
+                className="font-mono text-xs uppercase"
+              />
+            </div>
+          </FormField>
+
+          <FormField label="Secondary Color">
+            <div className="flex gap-2 items-center">
+              <input
+                type="color"
+                value={general.secondaryColor}
+                onChange={(e) => handleChange("secondaryColor", e.target.value)}
+                className="h-10 w-10 rounded border border-stone-200 cursor-pointer"
+              />
+              <Input
+                value={general.secondaryColor}
+                onChange={(e) => handleChange("secondaryColor", e.target.value)}
+                className="font-mono text-xs uppercase"
+              />
+            </div>
+          </FormField>
+        </div>
+      </div>
+
+      <div className="bg-white p-4 rounded border border-stone-200 shadow-2xs space-y-4">
+        <h3 className="text-xs font-bold uppercase tracking-widest text-forest border-b border-stone-100 pb-2">Typography</h3>
+        <FormField label="Font Family">
+          <Select
+            value={general.fontFamily}
+            onChange={(e) => handleChange("fontFamily", e.target.value)}
+          >
+            <option value="modern">Modern (Sans-serif)</option>
+            <option value="classic">Classic (Serif)</option>
+            <option value="mono">Mono (Monospace)</option>
+          </Select>
+        </FormField>
+      </div>
     </div>
   );
 };

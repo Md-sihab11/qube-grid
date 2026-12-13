@@ -6,13 +6,14 @@ import { HeaderSettings } from "./settings/HeaderSettings";
 import { HeroSettings } from "./settings/HeroSettings";
 import { FeaturedProductsSettings } from "./settings/FeaturedProductsSettings";
 import { FooterSettings } from "./settings/FooterSettings";
+import { LayoutGrid, Type, Image as ImageIcon, ShoppingBag, Settings } from "lucide-react";
 
 const tabs = [
-  { id: "general", label: "General" },
-  { id: "header", label: "Header" },
-  { id: "hero", label: "Hero" },
-  { id: "featured", label: "Products" },
-  { id: "footer", label: "Footer" },
+  { id: "general", label: "General", icon: Settings },
+  { id: "header", label: "Header", icon: LayoutGrid },
+  { id: "hero", label: "Hero", icon: ImageIcon },
+  { id: "featured", label: "Products", icon: ShoppingBag },
+  { id: "footer", label: "Footer", icon: Type },
 ] as const;
 
 type TabId = (typeof tabs)[number]["id"];
@@ -21,24 +22,29 @@ export const EditorTabs = () => {
   const [activeTab, setActiveTab] = useState<TabId>("general");
 
   return (
-    <div className="flex flex-col h-full bg-white border-r border-zinc-200">
-      <div className="flex border-b border-zinc-200 overflow-x-auto bg-zinc-50/50">
-        {tabs.map((tab) => (
-          <button
-            key={tab.id}
-            onClick={() => setActiveTab(tab.id)}
-            className={`flex-1 whitespace-nowrap px-4 py-3.5 text-xs font-semibold uppercase tracking-wider transition-all duration-200 border-b-2 ${
-              activeTab === tab.id
-                ? "border-charcoal text-charcoal bg-white shadow-xs"
-                : "border-transparent text-zinc-500 hover:text-zinc-800 hover:bg-zinc-100/50"
-            }`}
-          >
-            {tab.label}
-          </button>
-        ))}
+    <div className="flex flex-col h-full bg-white border-r border-stone-200">
+      {/* Sidebar Navigation */}
+      <div className="flex flex-col gap-1 p-2">
+        {tabs.map((tab) => {
+          const Icon = tab.icon;
+          return (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={`flex items-center gap-3 px-4 py-3 text-xs font-semibold uppercase tracking-wider rounded-md transition-all duration-200 ${
+                activeTab === tab.id
+                  ? "bg-ivory text-forest shadow-sm"
+                  : "text-stone-500 hover:text-forest hover:bg-stone-50"
+              }`}
+            >
+              <Icon className="w-4 h-4" />
+              {tab.label}
+            </button>
+          );
+        })}
       </div>
 
-      <div className="flex-1 overflow-y-auto p-4 space-y-6">
+      <div className="flex-1 overflow-y-auto p-4 border-t border-stone-100 bg-ivory/30">
         {activeTab === "general" && <GeneralSettings />}
         {activeTab === "header" && <HeaderSettings />}
         {activeTab === "hero" && <HeroSettings />}

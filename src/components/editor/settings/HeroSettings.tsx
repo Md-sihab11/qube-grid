@@ -14,45 +14,45 @@ export const HeroSettings = () => {
   };
 
   return (
-    <div className="flex flex-col gap-6 p-4">
-      <FormField label="Page Visibility">
+    <div className="flex flex-col gap-6">
+      <div className="bg-white p-4 rounded border border-stone-200 shadow-2xs space-y-4">
+        <h3 className="text-xs font-bold uppercase tracking-widest text-forest border-b border-stone-100 pb-2">Section Visibility</h3>
         <Toggle
           label="Enable Hero Section"
           checked={hero.enabled}
           onChange={(checked) => updateHero({ enabled: checked })}
         />
-      </FormField>
+      </div>
 
       {hero.enabled && (
-        <>
-          <FormField label="Main Heading">
+        <div className="bg-white p-4 rounded border border-stone-200 shadow-2xs space-y-4">
+          <h3 className="text-xs font-bold uppercase tracking-widest text-forest border-b border-stone-100 pb-2">Hero Content</h3>
+          <FormField label="Heading">
             <Input
               value={hero.heading}
               onChange={(e) => updateHero({ heading: e.target.value })}
-              placeholder="What your store is all about"
-              className="text-lg font-semibold"
+              placeholder="Headline text"
             />
           </FormField>
 
-          <FormField label="Description">
+          <FormField label="Subheading">
             <Textarea
               value={hero.subheading}
               onChange={(e) => updateHero({ subheading: e.target.value })}
-              placeholder="A brief, compelling description of your products and brand values"
-              rows={2}
+              placeholder="Supporting description..."
             />
           </FormField>
 
-          <FormField label="Background Image">
+          <FormField label="Background Image URL">
             <Input
               value={hero.backgroundImage}
               onChange={(e) => updateHero({ backgroundImage: e.target.value })}
-              placeholder="https://images.unsplash.com/photo-1441986300917-64674bd600d8"
+              placeholder="https://images.unsplash.com/..."
             />
           </FormField>
 
-          <div className="grid sm:grid-cols-2 gap-6">
-            <FormField label="Call to Action">
+          <div className="grid grid-cols-2 gap-4">
+            <FormField label="Button Text">
               <Input
                 value={hero.buttonText}
                 onChange={(e) => updateHero({ buttonText: e.target.value })}
@@ -60,7 +60,7 @@ export const HeroSettings = () => {
               />
             </FormField>
 
-            <FormField label="Destination URL">
+            <FormField label="Button URL">
               <Input
                 value={hero.buttonUrl}
                 onChange={(e) => updateHero({ buttonUrl: e.target.value })}
@@ -68,7 +68,7 @@ export const HeroSettings = () => {
               />
             </FormField>
           </div>
-        </>
+        </div>
       )}
     </div>
   );
