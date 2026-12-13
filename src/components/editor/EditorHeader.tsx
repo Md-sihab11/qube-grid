@@ -13,18 +13,20 @@ export const EditorHeader = () => {
   };
 
   return (
-    <header className="h-14 border-b border-zinc-200 bg-white px-4 flex items-center justify-between">
-      <div className="flex items-center gap-2">
-        <div className="bg-zinc-900 text-white font-bold p-1 rounded">QG</div>
-        <h1 className="font-semibold text-sm">QubeGrid Theme Editor</h1>
+    <header className="h-16 border-b border-zinc-200 bg-white px-6 flex items-center justify-between shadow-sm">
+      <div className="flex items-center gap-3">
+        <div className="bg-charcoal text-ivory font-bold p-1.5 rounded flex items-center justify-center w-8 h-8">
+          QG
+        </div>
+        <h1 className="font-semibold text-lg tracking-tight text-charcoal">QubeGrid</h1>
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-4">
         <button
           onClick={handleReset}
-          className="flex items-center gap-1.5 text-xs text-zinc-600 hover:text-zinc-900 px-3 py-1.5 rounded-md hover:bg-zinc-100 transition-colors"
+          className="flex items-center gap-2 text-sm text-zinc-500 hover:text-charcoal px-3 py-2 rounded-md hover:bg-zinc-50 transition-all duration-200 font-medium"
         >
-          <RotateCcw className="w-3.5 h-3.5" />
+          <RotateCcw className="w-4 h-4" />
           Reset Defaults
         </button>
       </div>

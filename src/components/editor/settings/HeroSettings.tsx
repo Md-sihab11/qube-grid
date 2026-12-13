@@ -14,48 +14,57 @@ export const HeroSettings = () => {
   };
 
   return (
-    <div className="flex flex-col gap-2 p-4">
-      <Toggle
-        label="Enable Hero Section"
-        checked={hero.enabled}
-        onChange={(checked) => updateHero({ enabled: checked })}
-      />
+    <div className="flex flex-col gap-6 p-4">
+      <FormField label="Page Visibility">
+        <Toggle
+          label="Enable Hero Section"
+          checked={hero.enabled}
+          onChange={(checked) => updateHero({ enabled: checked })}
+        />
+      </FormField>
 
       {hero.enabled && (
         <>
-          <FormField label="Heading">
+          <FormField label="Main Heading">
             <Input
               value={hero.heading}
               onChange={(e) => updateHero({ heading: e.target.value })}
+              placeholder="What your store is all about"
+              className="text-lg font-semibold"
             />
           </FormField>
 
-          <FormField label="Subheading">
+          <FormField label="Description">
             <Textarea
               value={hero.subheading}
               onChange={(e) => updateHero({ subheading: e.target.value })}
+              placeholder="A brief, compelling description of your products and brand values"
+              rows={2}
             />
           </FormField>
 
-          <FormField label="Background Image URL">
+          <FormField label="Background Image">
             <Input
               value={hero.backgroundImage}
               onChange={(e) => updateHero({ backgroundImage: e.target.value })}
+              placeholder="https://images.unsplash.com/photo-1441986300917-64674bd600d8"
             />
           </FormField>
 
-          <div className="grid grid-cols-2 gap-4">
-            <FormField label="Button Text">
+          <div className="grid sm:grid-cols-2 gap-6">
+            <FormField label="Call to Action">
               <Input
                 value={hero.buttonText}
                 onChange={(e) => updateHero({ buttonText: e.target.value })}
+                placeholder="Shop Now"
               />
             </FormField>
 
-            <FormField label="Button URL">
+            <FormField label="Destination URL">
               <Input
                 value={hero.buttonUrl}
                 onChange={(e) => updateHero({ buttonUrl: e.target.value })}
+                placeholder="#products"
               />
             </FormField>
           </div>

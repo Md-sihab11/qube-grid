@@ -16,16 +16,15 @@ export const FooterSettings = () => {
   const handleAddSocial = () => {
     const newSocial: SocialLink = {
       id: Date.now().toString(),
-      platform: "Twitter",
-      url: "https://twitter.com",
+      platform: "Social Media",
+      url: "https://your-social.com",
     };
     updateFooter({ socialLinks: [...footer.socialLinks, newSocial] });
   };
 
   const handleRemoveSocial = (id: string) => {
-    updateFooter({
-      socialLinks: footer.socialLinks.filter((s) => s.id !== id),
-    });
+    const links = footer.socialLinks.filter((s) => s.id !== id);
+    updateFooter({ socialLinks: links });
   };
 
   const handleUpdateSocial = (id: string, key: keyof SocialLink, value: string) => {
@@ -36,11 +35,14 @@ export const FooterSettings = () => {
   };
 
   return (
-    <div className="flex flex-col gap-2 p-4">
+    <div className="flex flex-col gap-6 p-4">
       <FormField label="Footer Description">
         <Textarea
           value={footer.description}
           onChange={(e) => updateFooter({ description: e.target.value })}
+          placeholder="Tell visitors about your brand, mission, or policies"
+          rows={2}
+          className="min-h-[80px]"
         />
       </FormField>
 
@@ -48,45 +50,56 @@ export const FooterSettings = () => {
         <Input
           value={footer.copyright}
           onChange={(e) => updateFooter({ copyright: e.target.value })}
+          placeholder="© 2026 Your Company Name"
         />
       </FormField>
 
-      <div className="py-3 border-t border-zinc-100">
+      <FormField label="Social Links">
         <div className="flex items-center justify-between mb-3">
-          <h3 className="text-sm font-semibold text-zinc-900">Social Links</h3>
+          <label className="text-sm font-semibold text-zinc-600">Connect with us</label>
           <button
             onClick={handleAddSocial}
-            className="p-1 hover:bg-zinc-100 rounded-md transition-colors"
+            className="flex items-center gap-2 text-xs font-medium text-charcoal hover:text-gold px-3 py-1.5 rounded-md hover:bg-zinc-100 transition-all"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-3.5 h-3.5" />
+            Add Link
           </button>
         </div>
 
-        <div className="flex flex-col gap-3">
-          {footer.socialLinks.map((social) => (
-            <div key={social.id} className="flex gap-2 items-start border p-2 rounded-md bg-zinc-50">
-              <div className="flex-1 flex flex-col gap-2">
-                <Input
-                  value={social.platform}
-                  onChange={(e) => handleUpdateSocial(social.id, "platform", e.target.value)}
-                  placeholder="Platform"
-                />
-                <Input
-                  value={social.url}
-                  onChange={(e) => handleUpdateSocial(social.id, "url", e.target.value)}
-                  placeholder="URL"
-                />
-              </div>
-              <button
-                onClick={() => handleRemoveSocial(social.id)}
-                className="p-2 text-zinc-400 hover:text-red-500 hover:bg-red-50 rounded-md transition-colors"
+        <div className="space-y-3">
+          {footer.socialLinks.length === 0 ? (
+            <p className="text-sm text-zinc-400 italic text-center py-4 border border-dashed border-zinc-200 rounded-md">
+              No social links yet
+            </p>
+          ) : (
+            footer.socialLinks.map((social) => (
+              <div
+                key={social.id}
+                className="flex gap-3 p-3 border border-zinc-200 rounded-md bg-zinc-50 hover:border-charcoal transition-colors"
               >
-                <Trash2 className="w-4 h-4" />
-              </button>
-            </div>
-          ))}
+                <div className="flex-1 flex flex-col gap-2">
+                  <Input
+                    value={social.platform}
+                    onChange={(e) => handleUpdateSocial(social.id, "platform", e.target.value)}
+                    placeholder="Platform name (e.g., Instagram)"
+                  />
+                  <Input
+                    value={social.url}
+                    onChange={(e) => handleUpdateSocial(social.id, "url", e.target.value)}
+                    placeholder="https://social-platform.com/your-profile"
+                  />
+                </div>
+                <button
+                  onClick={() => handleRemoveSocial(social.id)}
+                  className="self-start p-2 text-zinc-400 hover:text-charcoal hover:bg-red-50 transition-all rounded-md"
+                >
+                  <Trash2 className="w-4 h-4" />
+                </button>
+              </div>
+            ))
+          )}
         </div>
-      </div>
+      </FormField>
     </div>
   );
 };

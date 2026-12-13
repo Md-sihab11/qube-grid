@@ -22,19 +22,17 @@ export const LivePreview = ({ className }: LivePreviewProps) => {
   };
 
   return (
-    <section
-      className={`p-4 md:p-8 ${className}`}
+    <div
+      className={`min-h-full bg-white shadow-xl rounded-lg overflow-hidden border border-zinc-200 ${className}`}
       style={style}
     >
-      <AnnouncementBar className="mb-6" />
-
+      <AnnouncementBar />
       <StoreHeader />
-
-      <StoreHero className="mt-8" />
-
-      <FeaturedProducts className="mt-8" />
-
-      <StoreFooter className="mt-8" />
-    </section>
+      <main>
+        <StoreHero />
+        <FeaturedProducts />
+      </main>
+      <StoreFooter />
+    </div>
   );
 };

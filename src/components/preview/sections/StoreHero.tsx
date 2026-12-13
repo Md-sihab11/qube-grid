@@ -6,7 +6,7 @@ interface StoreHeroProps {
   className?: string;
 }
 
-export const StoreHero = ({ className }: StoreHeroProps) => {
+export const StoreHero = ({ className = "" }: StoreHeroProps) => {
   const { theme } = useTheme();
   const { hero } = theme;
 
@@ -14,33 +14,43 @@ export const StoreHero = ({ className }: StoreHeroProps) => {
     return null;
   }
 
-  return (
-    <section
-      className={`bg-zinc-50 py-16 ${className}`}
-    >
-      <div className="max-w-7xl mx-auto px-4 text-center">
-        <h2 className="text-3xl font-bold text-zinc-900 mb-2">
-          {hero.heading}
-        </h2>
-        <p className="text-zinc-600 text-lg mb-8">
-          {hero.subheading}
-        </p>
+  const bgImage = hero.backgroundImage.trim()
+    ? hero.backgroundImage
+    : "https://images.unsplash.com/photo-1441986300917-64674bd600d8";
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <button
-            className={`px-6 py-3 rounded-md font-medium text-white transition-colors bg-zinc-900 hover:bg-zinc-800 focus:outline-none focus:ring-2 focus:ring-zinc-400 focus:ring-offset-2`}
-          >
-            {hero.buttonText}
-          </button>
-          <a
-            href={hero.buttonUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`px-6 py-3 rounded-md font-medium text-zinc-900 transition-colors hover:bg-zinc-100 focus:outline-none focus:ring-2 focus:ring-zinc-400 focus:ring-offset-2`}
-          >
-            →
-          </a>
-        </div>
+  return (
+    <section className={`relative min-h-[480px] md:min-h-[560px] flex items-center justify-center overflow-hidden bg-zinc-900 ${className}`}>
+      {/* Background Image with Dark Overlay for contrast */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-all duration-700 transform scale-105"
+        style={{ backgroundImage: `url(${bgImage})` }}
+      />
+      <div className="absolute inset-0 bg-black/40 backdrop-brightness-90" />
+
+      {/* Content */}
+      <div className="relative z-10 max-w-3xl mx-auto text-center px-6 py-20 text-white space-y-6">
+        {hero.heading && (
+          <h1 className="text-4xl md:text-6xl font-serif font-normal tracking-tight leading-tight drop-shadow-md">
+            {hero.heading}
+          </h1>
+        )}
+
+        {hero.subheading && (
+          <p className="text-sm md:text-base text-zinc-200 font-light max-w-xl mx-auto leading-relaxed tracking-wide">
+            {hero.subheading}
+          </p>
+        )}
+
+        {hero.buttonText && (
+          <div className="pt-4">
+            <a
+              href={hero.buttonUrl || "#products"}
+              className="inline-block px-8 py-3.5 text-xs font-semibold uppercase tracking-widest text-black bg-white hover:bg-zinc-100 transition-all duration-200 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
+            >
+              {hero.buttonText}
+            </a>
+          </div>
+        )}
       </div>
     </section>
   );

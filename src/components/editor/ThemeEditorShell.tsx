@@ -6,14 +6,13 @@ import { Storefront } from "../preview/Storefront";
 import { PreviewToolbar } from "../preview/PreviewToolbar";
 
 export const ThemeEditorShell = () => {
-
   return (
-    <div className="flex flex-col h-screen bg-zinc-50">
+    <div className="flex flex-col min-h-screen bg-[color:var(--ivory)] text-[color:var(--charcoal)]">
       <EditorHeader />
 
       <div className="flex flex-1 overflow-hidden">
         {/* Left Sidebar */}
-        <div className="w-80 md:w-96 flex-shrink-0 h-full">
+        <div className="w-80 md:w-96 flex-shrink-0 h-full bg-white shadow-sm">
           <EditorTabs />
         </div>
 

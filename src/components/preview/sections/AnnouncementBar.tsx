@@ -6,7 +6,7 @@ interface AnnouncementBarProps {
   className?: string;
 }
 
-export const AnnouncementBar = ({ className }: AnnouncementBarProps) => {
+export const AnnouncementBar = ({ className = "" }: AnnouncementBarProps) => {
   const { theme } = useTheme();
   const { header } = theme;
 
@@ -16,9 +16,13 @@ export const AnnouncementBar = ({ className }: AnnouncementBarProps) => {
 
   return (
     <div
-      className={`bg-zinc-900 text-white py-3 px-4 text-sm ${className}`}
+      className={`py-2 px-4 text-center text-xs tracking-widest uppercase transition-colors duration-200 border-b border-black/5 ${className}`}
+      style={{
+        backgroundColor: "var(--theme-primary, #000000)",
+        color: "var(--theme-secondary, #ffffff)",
+      }}
     >
-      🚚 Free shipping on orders over $50 - Limited time offer!
+      Complimentary Express Shipping on Orders Over $150
     </div>
   );
 };

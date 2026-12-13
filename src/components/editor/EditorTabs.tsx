@@ -22,15 +22,15 @@ export const EditorTabs = () => {
 
   return (
     <div className="flex flex-col h-full bg-white border-r border-zinc-200">
-      <div className="flex border-b border-zinc-200 overflow-x-auto">
+      <div className="flex border-b border-zinc-200 overflow-x-auto bg-zinc-50/50">
         {tabs.map((tab) => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
-            className={`flex-1 whitespace-nowrap px-3 py-3 text-sm font-medium transition-colors border-b-2 ${
+            className={`flex-1 whitespace-nowrap px-4 py-3.5 text-xs font-semibold uppercase tracking-wider transition-all duration-200 border-b-2 ${
               activeTab === tab.id
-                ? "border-zinc-900 text-zinc-900"
-                : "border-transparent text-zinc-500 hover:text-zinc-700"
+                ? "border-charcoal text-charcoal bg-white shadow-xs"
+                : "border-transparent text-zinc-500 hover:text-zinc-800 hover:bg-zinc-100/50"
             }`}
           >
             {tab.label}
@@ -38,7 +38,7 @@ export const EditorTabs = () => {
         ))}
       </div>
 
-      <div className="flex-1 overflow-y-auto">
+      <div className="flex-1 overflow-y-auto p-4 space-y-6">
         {activeTab === "general" && <GeneralSettings />}
         {activeTab === "header" && <HeaderSettings />}
         {activeTab === "hero" && <HeroSettings />}

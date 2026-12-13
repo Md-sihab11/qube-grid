@@ -7,52 +7,59 @@ interface StoreHeaderProps {
   className?: string;
 }
 
-export const StoreHeader = ({ className }: StoreHeaderProps) => {
+export const StoreHeader = ({ className = "" }: StoreHeaderProps) => {
   const { theme } = useTheme();
   const { general, header } = theme;
 
   return (
-    <header
-      className={`border-b border-zinc-200 bg-white px-4 py-4 ${className}`}
-    >
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
-        <div className="flex items-center gap-4">
-          <div
-            className={`w-10 h-10 rounded flex items-center justify-center font-bold text-zinc-100 ${
-              !header.logoUrl ? "bg-zinc-300" : ""
-            }`}
-          >
-            {general.storeName.split(" ")[0][0]}
-          </div>
-          {!header.logoUrl ? (
-            <div>
-              <span className="text-xl font-semibold">{general.storeName}</span>
-            </div>
-          ) : (
-            <div className="relative">
+    <header className={`border-b border-zinc-100 bg-white/95 backdrop-blur-xs sticky top-0 z-10 transition-colors ${className}`}>
+      <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-8">
+        {/* Brand / Logo */}
+        <div className="flex-shrink-0">
+          {header.logoUrl ? (
+            <div className="relative h-10 w-36">
               <Image
                 src={header.logoUrl}
-                alt={general.storeName}
-                width={120}
-                height={36}
-                className="object-contain"
+                alt={general.storeName || "Store Logo"}
+                fill
+                sizes="144px"
+                className="object-contain object-left"
               />
             </div>
+          ) : (
+            <span
+              className="text-2xl font-serif tracking-tight font-medium uppercase"
+              style={{ color: "var(--theme-primary, #000000)" }}
+            >
+              {general.storeName || "Store"}
+            </span>
           )}
         </div>
 
-        <nav className="flex gap-6 text-zinc-600 text-sm font-medium">
-          {header.menuItems.map((item, index) => (
-            <span key={index}>
+        {/* Navigation */}
+        <nav className="hidden md:flex items-center gap-8 text-xs uppercase tracking-widest font-medium text-zinc-600">
+          {header.menuItems
+            .filter((item) => item.trim() !== "")
+            .map((item, index) => (
               <a
+                key={index}
                 href="#"
-                className="hover:text-zinc-900 transition-colors"
+                className="hover:text-black transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-black hover:after:w-full after:transition-all"
               >
                 {item}
               </a>
-            </span>
-          ))}
+            ))}
         </nav>
+
+        {/* Action icons / text */}
+        <div className="flex items-center gap-6 text-xs uppercase tracking-widest font-medium">
+          <a href="#" className="hover:text-black transition-colors">
+            Search
+          </a>
+          <a href="#" className="hover:text-black transition-colors">
+            Cart (0)
+          </a>
+        </div>
       </div>
     </header>
   );
