@@ -2,6 +2,7 @@
 
 import { useTheme } from "../../../hooks/useTheme";
 import { FormField, Input, Textarea } from "../../ui/FormField";
+import { Button } from "../../ui/Button";
 import { Plus, Trash2 } from "lucide-react";
 import { SocialLink, FooterSettings as FooterSettingsType } from "../../../types/theme";
 
@@ -61,13 +62,10 @@ export const FooterSettings = () => {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <span className="text-xs text-stone-500 font-medium">Social Links</span>
-            <button
-              onClick={handleAddSocial}
-              className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-forest hover:text-gold transition-colors"
-            >
+            <Button variant="primary" onClick={handleAddSocial}>
               <Plus className="w-3.5 h-3.5" />
               Add
-            </button>
+            </Button>
           </div>
 
           <div className="space-y-3">
@@ -80,12 +78,13 @@ export const FooterSettings = () => {
                 <div key={social.id} className="flex flex-col gap-2 p-3 border border-stone-100 rounded-sm bg-stone-50">
                   <div className="flex justify-between items-center">
                     <span className="text-[10px] font-bold uppercase text-stone-400 tracking-tighter">{social.platform || 'Link'}</span>
-                    <button
+                    <Button
+                      variant="icon"
                       onClick={() => handleRemoveSocial(social.id)}
-                      className="text-stone-400 hover:text-red-600 transition-colors"
+                      aria-label="Remove social link"
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
+                      <Trash2 className="w-4 h-4" />
+                    </Button>
                   </div>
                   <Input
                     value={social.platform}

@@ -24,24 +24,24 @@ export const FormField = ({ label, children, id, description }: FormFieldProps) 
   );
 };
 
-export const Input = (props: React.InputHTMLAttributes<HTMLInputElement>) => (
+export const Input = ({ className = "", ...props }: React.InputHTMLAttributes<HTMLInputElement>) => (
   <input
     {...props}
-    className="flex h-10 w-full rounded border border-stone-200 bg-white px-3 py-2 text-sm text-forest transition-all placeholder:text-stone-300 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold disabled:opacity-50"
+    className={`flex h-10 min-w-0 w-full rounded border border-stone-200 bg-white px-3 py-2 text-sm text-forest transition-all placeholder:text-stone-300 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold disabled:opacity-50 ${className}`}
   />
 );
 
-export const Textarea = (props: React.TextareaHTMLAttributes<HTMLTextAreaElement>) => (
+export const Textarea = ({ className = "", ...props }: React.TextareaHTMLAttributes<HTMLTextAreaElement>) => (
   <textarea
     {...props}
-    className="flex min-h-[80px] w-full rounded border border-stone-200 bg-white px-3 py-2 text-sm text-forest transition-all placeholder:text-stone-300 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold disabled:opacity-50 resize-y"
+    className={`flex min-h-[80px] min-w-0 w-full rounded border border-stone-200 bg-white px-3 py-2 text-sm text-forest transition-all placeholder:text-stone-300 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold disabled:opacity-50 resize-y ${className}`}
   />
 );
 
-export const Select = ({ children, ...props }: React.SelectHTMLAttributes<HTMLSelectElement>) => (
+export const Select = ({ children, className = "", ...props }: React.SelectHTMLAttributes<HTMLSelectElement>) => (
   <select
     {...props}
-    className="flex h-10 w-full rounded border border-stone-200 bg-white px-3 py-2 text-sm text-forest transition-all focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold disabled:opacity-50"
+    className={`flex h-10 min-w-0 w-full rounded border border-stone-200 bg-white px-3 py-2 text-sm text-forest transition-all focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold disabled:opacity-50 ${className}`}
   >
     {children}
   </select>

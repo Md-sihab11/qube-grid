@@ -1,36 +1,138 @@
+
 "use client";
 
 import { useTheme } from "../../hooks/useTheme";
-import { RotateCcw } from "lucide-react";
+import {
+  Menu,
+  RotateCcw,
+  PanelLeftClose,
+  PanelLeftOpen,
+  LayoutDashboard,
+  Undo2,
+  Redo2,
+} from "lucide-react";
 
-export const EditorHeader = () => {
-  const { theme, dispatch } = useTheme();
+interface EditorHeaderProps {
+  onToggleSidebar: () => void;
+  isSidebarOpen: boolean;
+}
+
+export const EditorHeader = ({
+  onToggleSidebar,
+  isSidebarOpen,
+}: EditorHeaderProps) => {
+  const {
+    theme,
+    dispatch,
+    undo,
+    redo,
+    canUndo,
+    canRedo,
+  } = useTheme();
 
   const handleReset = () => {
-    if (confirm("Reset all settings to default?")) {
+    const confirmed = window.confirm(
+      "Are you sure you want to reset all theme settings? This action cannot be undone."
+    );
+
+    if (confirmed) {
       dispatch({ type: "RESET_THEME" });
     }
   };
 
+  const actionClass =
+    "flex h-9 w-9 items-center justify-center rounded-lg border border-border text-stone transition-colors hover:bg-surface-secondary hover:text-maroon disabled:cursor-not-allowed disabled:opacity-35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon/30";
+
   return (
-    <header className="h-16 border-b border-stone-200 bg-white px-6 flex items-center justify-between z-20 relative">
-      <div className="flex items-center gap-3">
-        <div className="bg-forest text-ivory font-bold p-1 rounded-sm flex items-center justify-center w-8 h-8">
+    <header className="relative z-50 flex h-16 shrink-0 items-center justify-between border-b border-border bg-white px-3 sm:px-5 lg:px-6">
+      {/* Brand */}
+      <div className="flex min-w-0 items-center gap-3">
+        <button
+          type="button"
+          onClick={onToggleSidebar}
+          aria-label={
+            isSidebarOpen
+              ? "Collapse customization panel"
+              : "Open customization panel"
+          }
+          aria-expanded={isSidebarOpen}
+          className={actionClass}
+        >
+          <span className="hidden lg:block">
+            {isSidebarOpen ? (
+              <PanelLeftClose size={18} />
+            ) : (
+              <PanelLeftOpen size={18} />
+            )}
+          </span>
+          <span className="lg:hidden">
+            <Menu size={18} />
+          </span>
+        </button>
+
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-forest text-xs font-bold tracking-tight text-ivory shadow-sm">
           QG
         </div>
-        <div className="flex flex-col">
-          <h1 className="font-semibold text-sm tracking-tight text-forest uppercase tracking-widest">QubeGrid</h1>
-          <span className="text-[10px] text-stone-500 uppercase">{theme.general.storeName}</span>
+
+        <div className="min-w-0">
+          <div className="flex items-center gap-2">
+            <h1 className="truncate text-sm font-bold tracking-tight text-forest">
+              QubeGrid
+            </h1>
+            <span className="hidden rounded-md border border-border bg-surface-secondary px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-stone sm:inline-flex">
+              Studio
+            </span>
+          </div>
+
+          <div className="flex min-w-0 items-center gap-1.5">
+            <LayoutDashboard className="h-3 w-3 shrink-0 text-sage" />
+            <span className="truncate text-[11px] text-stone">
+              {theme.general.storeName || "Untitled Store"}
+            </span>
+          </div>
         </div>
       </div>
 
-      <div className="flex items-center gap-4">
+      {/* Actions */}
+      <div className="flex shrink-0 items-center gap-2">
+        <div className="hidden items-center gap-1.5 rounded-full bg-surface-secondary px-3 py-1.5 sm:flex">
+          <span className="h-1.5 w-1.5 rounded-full bg-success" />
+          <span className="text-[10px] font-medium text-stone">
+            Theme editor
+          </span>
+        </div>
+
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={undo}
+            disabled={!canUndo}
+            aria-label="Undo last change"
+            title="Undo"
+            className={actionClass}
+          >
+            <Undo2 size={16} />
+          </button>
+
+          <button
+            type="button"
+            onClick={redo}
+            disabled={!canRedo}
+            aria-label="Redo change"
+            title="Redo"
+            className={actionClass}
+          >
+            <Redo2 size={16} />
+          </button>
+        </div>
+
         <button
+          type="button"
           onClick={handleReset}
-          className="flex items-center gap-2 text-xs text-stone-500 hover:text-forest px-3 py-2 rounded-md hover:bg-zinc-50 transition-all font-medium uppercase tracking-wider"
+          className="flex h-9 items-center gap-2 rounded-lg border border-border px-3 text-xs font-semibold text-stone transition-colors hover:border-maroon/20 hover:bg-maroon/5 hover:text-maroon"
         >
-          <RotateCcw className="w-3.5 h-3.5" />
-          Reset
+          <RotateCcw size={14} />
+          <span className="hidden sm:inline">Reset</span>
         </button>
       </div>
     </header>

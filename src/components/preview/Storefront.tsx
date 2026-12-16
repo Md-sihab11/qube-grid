@@ -1,67 +1,59 @@
+
 "use client";
 
-import { useState } from "react";
-import { Monitor, Smartphone } from "lucide-react";
 import { LivePreview } from "./LivePreview";
 
-export const Storefront = () => {
-  const [isMobile, setIsMobile] = useState(false);
+interface StorefrontProps {
+  isMobile?: boolean;
+}
 
+export const Storefront = ({
+  isMobile = false,
+}: StorefrontProps) => {
   return (
-    <div className="flex flex-col h-full bg-ivory">
-      {/* Preview Toolbar */}
-      <div className="flex items-center justify-between px-6 py-3.5 bg-white border-b border-stone-200">
-        <div className="flex items-center gap-3 text-xs uppercase tracking-widest font-bold text-stone-500">
-          <span>Live Canvas</span>
-          <span className="text-stone-300">/</span>
-          <span className="text-forest">
-            {isMobile ? "Mobile View (390px)" : "Desktop View"}
-          </span>
-        </div>
-
-        <div className="flex items-center bg-stone-100 p-1 rounded-md border border-stone-200">
-          <button
-            onClick={() => setIsMobile(false)}
-            className={`flex items-center gap-1.5 px-3 py-1 rounded text-xs font-bold uppercase tracking-wider transition-all ${
-              !isMobile
-                ? "bg-white text-forest shadow-xs"
-                : "text-stone-500 hover:text-forest"
-            }`}
-          >
-            <Monitor className="w-3.5 h-3.5" />
-            Desktop
-          </button>
-          <button
-            onClick={() => setIsMobile(true)}
-            className={`flex items-center gap-1.5 px-3 py-1 rounded text-xs font-bold uppercase tracking-wider transition-all ${
-              isMobile
-                ? "bg-white text-forest shadow-xs"
-                : "text-stone-500 hover:text-forest"
-            }`}
-          >
-            <Smartphone className="w-3.5 h-3.5" />
-            Mobile
-          </button>
-        </div>
-      </div>
-
-      {/* Canvas Workspace */}
-      <div className="flex-1 overflow-y-auto p-8 md:p-12 flex items-start justify-center">
+    <section
+      aria-label="Live storefront canvas"
+      className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-[#EEECE6]"
+    >
+      <div
+        className={`
+          flex min-h-0 min-w-0 flex-1
+          items-start justify-center
+          overflow-auto
+          p-3 sm:p-5 lg:p-6
+        `}
+      >
         <div
-          className={`transition-all duration-300 ease-in-out ${
-            isMobile
-              ? "w-[390px] shadow-2xl rounded-3xl border-[8px] border-forest bg-white overflow-hidden my-4 ring-1 ring-black/5"
-              : "w-full max-w-6xl shadow-md rounded-lg border border-stone-200 bg-white overflow-hidden"
-          }`}
+          className={`
+            relative min-w-0 w-full bg-white
+            transition-all duration-300 ease-in-out
+            ${
+              isMobile
+                ? "my-auto flex h-[min(844px,calc(100%-16px))] max-h-[844px] max-w-[390px] flex-col overflow-hidden rounded-[30px] border-[6px] border-[#202820] shadow-2xl"
+                : "max-w-[1440px] overflow-hidden rounded-xl border border-border shadow-lg"
+            }
+          `}
         >
           {isMobile && (
-            <div className="bg-forest text-ivory text-[10px] py-1 text-center font-mono uppercase tracking-widest select-none">
-              iPhone 15 Pro Frame
+            <div className="flex h-7 shrink-0 items-center justify-center bg-[#202820] text-[10px] font-medium tracking-[0.15em] text-white">
+              MOBILE PREVIEW · 390 × 844
             </div>
           )}
-          <LivePreview />
+
+          <div
+            className={`
+              min-h-0 min-w-0 w-full
+              ${
+                isMobile
+                  ? "hide-scrollbar flex-1 overflow-x-hidden overflow-y-auto overscroll-contain"
+                  : "overflow-hidden"
+              }
+            `}
+          >
+            <LivePreview />
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };

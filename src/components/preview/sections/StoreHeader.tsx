@@ -1,64 +1,126 @@
+﻿
 "use client";
+/* eslint-disable @next/next/no-img-element */
 
-import { useTheme } from "../../../hooks/useTheme";
-import Image from "next/image";
+import { useState } from "react";
+import {
+  Menu,
+  X,
+  ShoppingBag,
+  Search,
+  ArrowUpRight,
+} from "lucide-react";
 
-interface StoreHeaderProps {
-  className?: string;
-}
+import { useTheme } from "@/hooks/useTheme";
+import { isValidImageSource } from "@/lib/theme-utils";
 
-export const StoreHeader = ({ className = "" }: StoreHeaderProps) => {
+export const StoreHeader = () => {
   const { theme } = useTheme();
-  const { general, header } = theme;
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const { storeName } = theme.general;
+  const { logoUrl, menuItems } = theme.header;
 
   return (
-    <header className={`border-b border-zinc-100 bg-white/95 backdrop-blur-xs sticky top-0 z-10 transition-colors ${className}`}>
-      <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-8">
-        {/* Brand / Logo */}
-        <div className="flex-shrink-0">
-          {header.logoUrl ? (
-            <div className="relative h-10 w-36">
-              <Image
-                src={header.logoUrl}
-                alt={general.storeName || "Store Logo"}
-                fill
-                sizes="144px"
-                className="object-contain object-left"
+    <header id="header" className="relative z-30 w-full border-b border-black/5 bg-white">
+      <div className="mx-auto flex min-h-[64px] w-full max-w-[1440px] items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-10">
+        {/* Mobile menu button */}
+        <button
+          type="button"
+          onClick={() => setIsMenuOpen((prev) => !prev)}
+          className="flex size-9 shrink-0 items-center justify-center rounded-full text-[#202820] transition-colors hover:bg-[#F4F1EA] lg:hidden"
+          aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={isMenuOpen}
+          aria-controls="store-mobile-navigation"
+        >
+          {isMenuOpen ? (
+            <X size={21} />
+          ) : (
+            <Menu size={21} />
+          )}
+        </button>
+
+        {/* Store logo */}
+        <a
+          href="#storefront-top"
+          className="flex min-w-0 flex-1 items-center justify-center lg:flex-none lg:justify-start"
+          aria-label={`${storeName} home`}
+        >
+          {isValidImageSource(logoUrl) ? (
+            <div className="relative h-9 w-28 shrink-0">
+              <img
+                src={logoUrl}
+                alt={storeName}
+                className="h-full w-full object-contain object-center lg:object-left"
               />
             </div>
           ) : (
-            <span
-              className="text-2xl font-serif tracking-tight font-medium uppercase"
-              style={{ color: "var(--theme-primary, #000000)" }}
-            >
-              {general.storeName || "Store"}
+            <span className="truncate font-serif text-base font-bold tracking-[0.12em] text-[#202820] sm:text-lg">
+              {storeName}
             </span>
           )}
-        </div>
+        </a>
 
-        {/* Navigation */}
-        <nav className="hidden md:flex items-center gap-8 text-xs uppercase tracking-widest font-medium text-zinc-600">
-          {header.menuItems
-            .filter((item) => item.trim() !== "")
-            .map((item, index) => (
-              <a
-                key={index}
-                href="#"
-                className="hover:text-black transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-black hover:after:w-full after:transition-all"
-              >
-                {item}
-              </a>
-            ))}
+        {/* Desktop navigation */}
+        <nav
+          aria-label="Main navigation"
+          className="hidden items-center gap-7 lg:flex"
+        >
+          {menuItems.map((item, index) => (
+            <a
+              key={`${item}-${index}`}
+              href="#products"
+              className="whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.14em] text-[#77796F] transition-colors hover:text-[#202820]"
+            >
+              {item}
+            </a>
+          ))}
         </nav>
 
-        {/* Action icons / text */}
-        <div className="flex items-center gap-6 text-xs uppercase tracking-widest font-medium">
-          <a href="#" className="hover:text-black transition-colors">
-            Search
-          </a>
-          <a href="#" className="hover:text-black transition-colors">
-            Cart (0)
-          </a>
+        {/* Header actions */}
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+          <button
+            type="button"
+            aria-label="Search (preview only)"
+            className="flex size-9 items-center justify-center rounded-full text-[#202820] transition-colors hover:bg-[#F4F1EA]"
+          >
+            <Search size={18} strokeWidth={1.6} />
+          </button>
+
+          <button
+            type="button"
+            aria-label="Shopping bag (preview only)"
+            className="flex size-9 items-center justify-center rounded-full text-[#202820] transition-colors hover:bg-[#F4F1EA]"
+          >
+            <ShoppingBag size={18} strokeWidth={1.6} />
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile navigation */}
+      <div
+        id="store-mobile-navigation"
+        className={`grid transition-[grid-template-rows] duration-300 ease-in-out lg:hidden ${
+          isMenuOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <nav
+            aria-label="Mobile navigation"
+            className="border-t border-black/5 bg-[#FAF9F6] px-5 py-2"
+          >
+            {menuItems.map((item, index) => (
+              <a
+                key={`${item}-${index}`}
+                href="#products"
+                onClick={() => setIsMenuOpen(false)}
+                className="flex min-h-12 items-center justify-between border-b border-black/5 text-xs font-medium uppercase tracking-[0.14em] text-[#202820] last:border-b-0"
+              >
+                {item}
+                <ArrowUpRight size={15} className="text-[#B59A70]" />
+              </a>
+            ))}
+          </nav>
         </div>
       </div>
     </header>

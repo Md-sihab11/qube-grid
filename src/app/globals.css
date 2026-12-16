@@ -1,36 +1,181 @@
+
 @import "tailwindcss";
 
+/* =========================================
+   QUBEGRID DESIGN SYSTEM
+   Premium Ecommerce Theme Studio
+========================================= */
+
 :root {
-  --background: #F4F1EA;
+  color-scheme: light;
+
+  /* Core surfaces */
+  --background: #F7F5F0;
   --foreground: #202820;
+  --surface: #FFFFFF;
+  --surface-secondary: #F0EEE8;
+  --surface-hover: #EAE7DF;
+
+  /* Brand identity */
   --forest-ink: #202820;
-  --warm-ivory: #F4F1EA;
+  --warm-ivory: #F7F5F0;
   --pure-white: #FFFFFF;
   --muted-sage: #879582;
   --antique-gold: #B59A70;
   --stone-gray: #77796F;
+
+  /* Primary action */
+  --champagne-gold: #D4AF76;
+  --champagne-gold-hover: #E5C99B;
+  --champagne-ink: #30251B;
+
+  /* Secondary action */
+  --deep-maroon: #5B0E2D;
+  --deep-maroon-hover: #74163D;
+
+  /* States */
+  --btn-disabled: #D6D2CA;
+  --btn-disabled-ink: #858078;
+  --success: #397653;
+  --warning: #B7791F;
+  --danger: #B44242;
+  --info: #47749A;
+
+  /* Borders */
+  --border: #E7E3DA;
+  --border-strong: #D6D0C5;
+  --focus-ring: rgba(91, 14, 45, 0.2);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(32, 40, 32, 0.04);
+  --shadow-md: 0 4px 12px rgba(32, 40, 32, 0.06);
+  --shadow-lg: 0 12px 32px rgba(32, 40, 32, 0.08);
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  /* Buttons */
+  --btn-primary: var(--champagne-gold);
+  --btn-primary-hover: var(--champagne-gold-hover);
+  --btn-secondary: var(--deep-maroon);
+  --btn-secondary-hover: var(--deep-maroon-hover);
 }
 
 @theme inline {
+  /* Colors */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-surface-hover: var(--surface-hover);
+
   --color-forest: var(--forest-ink);
   --color-ivory: var(--warm-ivory);
+  --color-white: var(--pure-white);
   --color-sage: var(--muted-sage);
   --color-gold: var(--antique-gold);
   --color-stone: var(--stone-gray);
+
+  --color-champagne: var(--champagne-gold);
+  --color-champagne-hover: var(--champagne-gold-hover);
+  --color-champagne-ink: var(--champagne-ink);
+
+  --color-maroon: var(--deep-maroon);
+  --color-maroon-hover: var(--deep-maroon-hover);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-btn-disabled: var(--btn-disabled);
+  --color-btn-disabled-ink: var(--btn-disabled-ink);
+
+  /* Typography */
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Shadows */
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+
+  /* Border radius */
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+}
+
+/* =========================================
+   BASE STYLES
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--warm-ivory);
-  color: var(--forest-ink);
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
   font-family: var(--font-sans), sans-serif;
-  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.5;
+  font-feature-settings: "ss01" on;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom subtle scrollbar for editor */
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--deep-maroon);
+  color: var(--pure-white);
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(135, 149, 130, 0.4) transparent;
+}
+
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -41,10 +186,50 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(135, 149, 130, 0.3);
-  border-radius: 3px;
+  background: rgba(135, 149, 130, 0.35);
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(135, 149, 130, 0.5);
+  background: rgba(135, 149, 130, 0.65);
+}
+
+/* =========================================
+   MOTION
+========================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      color 160ms ease,
+      box-shadow 160ms ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* Hide scrollbar while keeping scrolling functional */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
 }

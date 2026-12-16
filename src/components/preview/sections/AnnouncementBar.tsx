@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useTheme } from "../../../hooks/useTheme";
@@ -6,23 +7,36 @@ interface AnnouncementBarProps {
   className?: string;
 }
 
-export const AnnouncementBar = ({ className = "" }: AnnouncementBarProps) => {
+export const AnnouncementBar = ({
+  className = "",
+}: AnnouncementBarProps) => {
   const { theme } = useTheme();
   const { header } = theme;
 
-  if (!header.announcementEnabled) {
-    return null;
-  }
+  if (!header.announcementEnabled) return null;
 
   return (
     <div
-      className={`py-2 px-4 text-center text-xs tracking-widest uppercase transition-colors duration-200 border-b border-black/5 ${className}`}
+      role="status"
+      id="announcement"
+      className={`
+        flex min-h-9 items-center justify-center
+        border-b border-white/10
+        px-4 py-2 text-center
+        text-[10px] font-medium uppercase
+        tracking-[0.14em]
+        transition-colors duration-200
+        sm:text-[11px] sm:tracking-[0.18em]
+        ${className}
+      `}
       style={{
-        backgroundColor: "var(--theme-primary, #000000)",
+        backgroundColor: "var(--theme-primary, #202820)",
         color: "var(--theme-secondary, #ffffff)",
       }}
     >
-      Complimentary Express Shipping on Orders Over $150
+      <span className="leading-relaxed">
+        Complimentary Express Shipping on Orders Over $150
+      </span>
     </div>
   );
 };

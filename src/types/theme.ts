@@ -47,4 +47,12 @@ export interface ThemeConfig {
   hero: HeroSettings;
   featuredProducts: FeaturedProductsSettings;
   footer: FooterSettings;
+   sectionOrder: StorefrontSection[];
 }
+
+export type StorefrontSection =
+  | "announcement"
+  | "header"
+  | "hero"
+  | "featuredProducts"
+  | "footer";

@@ -29,14 +29,14 @@ export const GeneralSettings = () => {
 
       <div className="bg-white p-4 rounded border border-stone-200 shadow-2xs space-y-4">
         <h3 className="text-xs font-bold uppercase tracking-widest text-forest border-b border-stone-100 pb-2">Color Palette</h3>
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <FormField label="Primary Color">
             <div className="flex gap-2 items-center">
               <input
                 type="color"
                 value={general.primaryColor}
                 onChange={(e) => handleChange("primaryColor", e.target.value)}
-                className="h-10 w-10 rounded border border-stone-200 cursor-pointer"
+                className="h-10 w-10 shrink-0 rounded border border-stone-200 cursor-pointer"
               />
               <Input
                 value={general.primaryColor}
@@ -52,7 +52,7 @@ export const GeneralSettings = () => {
                 type="color"
                 value={general.secondaryColor}
                 onChange={(e) => handleChange("secondaryColor", e.target.value)}
-                className="h-10 w-10 rounded border border-stone-200 cursor-pointer"
+                className="h-10 w-10 shrink-0 rounded border border-stone-200 cursor-pointer"
               />
               <Input
                 value={general.secondaryColor}

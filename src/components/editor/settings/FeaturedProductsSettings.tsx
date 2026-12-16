@@ -4,9 +4,11 @@ import { useTheme } from "../../../hooks/useTheme";
 import Image from "next/image";
 import { FormField, Input, Select } from "../../ui/FormField";
 import { Toggle } from "../../ui/Toggle";
+import { Button } from "../../ui/Button";
 import { products } from "../../../data/products";
 import { Trash2 } from "lucide-react";
 import { FeaturedProductsSettings as FeaturedProductsSettingsType } from "../../../types/theme";
+
 
 export const FeaturedProductsSettings = () => {
   const { theme, dispatch } = useTheme();
@@ -82,17 +84,18 @@ export const FeaturedProductsSettings = () => {
                   if (!product) return null;
                   return (
                     <div key={id} className="flex items-center gap-3 p-2 border border-stone-100 rounded-sm bg-stone-50">
-                      <Image src={product.imageUrl} alt={product.name} width={40} height={40} className="w-10 h-10 object-cover rounded-xs" />
-                      <div className="flex-1 text-xs">
+                      <Image src={product.imageUrl} alt={product.name} width={40} height={40} className="w-10 h-10 shrink-0 object-cover rounded-xs" />
+                      <div className="min-w-0 flex-1 text-xs">
                         <p className="font-bold text-forest">{product.name}</p>
                         <p className="text-stone-500">${product.price}</p>
                       </div>
-                      <button
+                      <Button
+                        variant="icon"
                         onClick={() => handleRemoveProduct(id)}
-                        className="p-1 text-stone-400 hover:text-red-600 transition-colors"
+                        aria-label={`Remove ${product.name}`}
                       >
                         <Trash2 className="w-4 h-4" />
-                      </button>
+                      </Button>
                     </div>
                   );
                 })
